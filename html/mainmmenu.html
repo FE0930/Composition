@@ -2,65 +2,48 @@
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8">      <!--文字コード指定-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!--画面サイズに合わせた表示-->
-    <title>Music Composer</title>   <!--タブの名前-->
-    <link rel="stylesheet" href="mainmenu.css">     <!--cssファイルの読み込み-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Composer</title>
+    <link rel="stylesheet" href="../css/mainmenu.css">      <!--指定されたcssとの接続。..はフォルダに戻るという意味-->
 </head>
 
 <body>
-
     <!-- ヘッダー -->
     <header>
-
-        <div class="logo">  <!--css:logo-->
+        <div class="logo">
             Composition
         </div>
-
         <nav>
-            <a href="#">楽譜ライブラリ</a>  <!--ナビゲーション-->
+            <a href="#">楽譜ライブラリ</a>      <!--navはナビゲーション、aはリンク、＃はページ内を示すからのリンク先-->
         </nav>
-
-        <div class="user-icon">👤</div>     <!--ユーザーアイコン-->
-
+        <div class="user-icon">👤</div>     <!--ユーザアイコン-->
     </header>
 
-
     <!-- メイン部分 -->
-    <div class="container">
+    <div class="container">     <!--メイン全体をまとめるタグ-->
 
         <!-- サイドバー -->
-        <aside class="sidebar">
-
+        <aside class="sidebar">     <!--メインに対する補足的な情報を表すサイドバー-->
             <h2>楽譜ライブラリ</h2>
-
-            <!-- 楽譜作成ボタン -->
             <button class="create-btn" onclick="openModal()">
                 楽譜を作成
             </button>
-
         </aside>
-
 
         <!-- メインコンテンツ -->
         <main class="main-content">
-
-            <div class="title-area">
-
+            <div class="title-area">        <!--タイトルと検索欄をまとめた領域-->
                 <h1>あなたの楽譜</h1>
-
                 <input
                     type="text"
-                    placeholder="楽譜を検索">
-
+                    placeholder="楽譜を検索">       <!--入力フォーム-->
             </div>
 
-
             <!-- 楽譜一覧 -->
-            <div class="song-list">
-
-                <div class="song-item">
-                    <div class="song-name">
+            <div class="song-list">                 <!--楽譜一覧全体をまとめる領域-->
+                <div class="song-item">             <!--一つの情報を出す-->
+                    <div class="song-name">     
                         ♪ オリジナル
                     </div>
                 </div>
@@ -70,273 +53,79 @@
                         ♪ サンプル
                     </div>
                 </div>
-
             </div>
-
         </main>
-
     </div>
 
-
-    <!-- ================================= -->
-    <!-- 楽譜作成画面 -->
-    <!-- ================================= -->
-
-    <div class="modal" id="modal">
-
+    <!--楽譜作成画面-->
+    <div class="modal" id="modal">              <!--モーダル全体。小さウィンドウを表示-->
         <div class="modal-content">
-
             <h2>新しい楽譜を作成</h2>
-
-
             <!-- 曲名 -->
             <div class="setting-item">
-
                 <label>曲名</label>
-
                 <input
                     type="text"
-                    id="song-title"
-                    value="新しい曲">
-
+                    id="song-title"             
+                    value="新しい曲">           <!--idは識別名、valueは初期設定-->
             </div>
-
 
             <!-- BPM設定 -->
             <div class="setting-item">
-
                 <label>BPM（テンポ）</label>
-
-                <div class="bpm-control">
-
-                    <button onclick="changeBPM(-1)">
+                <div class="bpm-control">               <!--BPMを入力するボタンと入力欄をまとめている-->
+                    <button onclick="changeBPM(-1)">       <!--マイナス1のボタン-->
                         －
                     </button>
-
                     <input
                         type="number"
                         id="bpm"
                         value="120"
                         min="1"
                         max="300">
-
-                    <button onclick="changeBPM(1)">
+                    <button onclick="changeBPM(1)">         <!--プラス1のボタン-->
                         ＋
                     </button>
-
                 </div>
-
-                <p>標準的なテンポは120 BPMです。</p>
-
+                <p>標準的なテンポは120 BPMです。</p>        <!--初期値は120-->
             </div>
-
 
             <!-- 拍子設定 -->
             <div class="setting-item">
-
                 <label>拍子</label>
-
-                <div class="time-buttons">
-
+                <div class="time-buttons">          <!--選択するボタンの製作-->
                     <button class="selected"
                         onclick="selectTime(this)">
                         4/4
                     </button>
-
                     <button onclick="selectTime(this)">
                         3/4
                     </button>
-
                     <button onclick="selectTime(this)">
                         6/8
                     </button>
-
                     <button onclick="selectTime(this)">
                         2/4
                     </button>
-
                 </div>
-
             </div>
-
 
             <!-- ボタン -->
             <div class="modal-buttons">
-
                 <button class="cancel-btn"
                     onclick="closeModal()">
                     キャンセル
-                </button>
-
-                <button class="confirm-btn" onclick="createSong()">
+                </button>                               <!--モーダルを閉じる処理-->
+                <button class="confirm-btn"
+                    onclick="createSong()">
                     作成する
-                </button>
-
+                </button>                               <!--実行処理を行うボタン-->
             </div>
-
         </div>
-
     </div>
+   <!-- JavaScript -->
 
-
-    <!-- JavaScript -->
-    <script>
- 
-// =================================
-// 設定画面を開く
-// =================================
- 
-function openModal() {
- 
-document.getElementById("modal")
-.classList.add("show");
- 
-}
- 
- 
-// =================================
-// 設定画面を閉じる
-// =================================
- 
-function closeModal() {
- 
-document.getElementById("modal")
-.classList.remove("show");
- 
-}
- 
- 
-// =================================
-// BPMを変更する
-// =================================
- 
-function changeBPM(value) {
- 
-const bpm = document.getElementById("bpm");
- 
-let number = Number(bpm.value) + value;
- 
-if (number < 1) {
-number = 1;
-}
- 
-if (number > 300) {
-number = 300;
-}
- 
-bpm.value = number;
- 
-}
- 
- 
-// =================================
-// 拍子を選択する
-// =================================
- 
-function selectTime(button) {
- 
-const buttons = document.querySelectorAll(
-".time-buttons button"
-);
- 
-buttons.forEach(function(item) {
- 
-item.classList.remove("selected");
- 
-});
- 
-button.classList.add("selected");
- 
-}
- 
- 
-// =================================
-// 楽譜を作成する
-// =================================
- 
-function createSong() {
- 
-// 曲名を取得
-const title = document.getElementById("song-title").value.trim();
- 
- 
-// BPMを取得
-const bpm = Number(
-document.getElementById("bpm").value
-);
- 
- 
-// 拍子を取得
-const selectedButton = document.querySelector(
-".time-buttons button.selected"
-);
- 
- 
-// 入力内容の確認
- 
-if (title === "") {
- 
-alert("曲名を入力してください。");
- 
-return;
- 
-}
- 
- 
-if (!Number.isInteger(bpm) || bpm < 1 || bpm > 300) {
- 
-alert("BPMは1～300の範囲で入力してください。");
- 
-return;
- 
-}
- 
- 
-if (!selectedButton) {
- 
-alert("拍子を選択してください。");
- 
-return;
- 
-}
- 
- 
-const selectedTime = selectedButton.textContent.trim();
- 
- 
-// 設定内容をまとめる
- 
-const songSettings = {
- 
-title: title,
- 
-bpm: bpm,
- 
-time: selectedTime
- 
-};
- 
- 
-// ブラウザに設定を保存
- 
-localStorage.setItem(
-"songSettings",
-JSON.stringify(songSettings)
-);
- 
- 
-// 設定画面を閉じる
- 
-closeModal();
- 
- 
-// 作曲画面へ移動
- 
-location.href = "create.html";
- 
-}
- 
-</script>
+    <script src="../js/mainmenu.js"></script>           <!--HTMLとJavaScriptを接続-->         
 
 </body>
 </html>
