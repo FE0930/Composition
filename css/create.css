@@ -1,0 +1,641 @@
+/* =================================
+   全体設定
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 画面背景 */
+
+body {
+    font-family: "Arial", sans-serif;
+    background-color: #181a23;
+    color: #ffffff;
+}
+
+
+/* =================================
+   ヘッダー
+================================= */
+
+header {
+    height: 70px;
+    background-color: #222532;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    border-bottom: 1px solid #343746;
+}
+
+
+/* ロゴ */
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b7cff;
+}
+
+
+/* =================================
+   曲情報
+================================= */
+
+.song-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 40px;
+
+    background-color: #222532;
+
+    border-bottom: 1px solid #343746;
+}
+
+
+/* 曲名 */
+
+.song-info h1 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+
+/* BPM・拍子 */
+
+.song-settings {
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+
+    color: #ccccdd;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   作曲画面
+================================= */
+
+.score-area {
+    margin: 40px 30px;
+    padding: 25px;
+
+    background-color: #252938;
+
+    border: 1px solid #363b4e;
+    border-radius: 12px;
+}
+
+
+/* =================================
+   音符選択ツールバー
+================================= */
+
+.note-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px;
+
+    margin-bottom: 25px;
+
+    background-color: #222532;
+
+    border: 1px solid #41465a;
+    border-radius: 8px;
+}
+
+
+.note-toolbar h3 {
+    font-size: 16px;
+    color: #eeeeff;
+}
+
+
+/* 音符ボタン全体 */
+
+.note-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* 音符ボタン */
+
+.note-buttons button {
+
+    width: 55px;
+    height: 55px;
+
+    background-color: #34394b;
+
+    color: #ffffff;
+
+    border: 1px solid #41465a;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 27px;
+
+    transition: 0.2s;
+
+}
+
+
+/* 数字表示 */
+
+.note-buttons button span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #ccccdd;
+
+}
+
+
+/* マウスを乗せたとき */
+
+.note-buttons button:hover {
+
+    background-color: #41465a;
+
+    border-color: #8b7cff;
+
+}
+
+
+/* 選択中の音符 */
+
+.note-buttons button.selected {
+
+    background-color: #7565e8;
+
+    border-color: #9184ff;
+
+}
+
+
+/* 選択中の音符情報 */
+
+.selected-note-info {
+
+    margin-left: auto;
+
+    color: #b9adff;
+
+    font-size: 14px;
+
+}
+
+
+/* =================================
+   五線譜エリア
+================================= */
+
+.score-heading {
+
+    margin-bottom: 18px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+}
+
+
+/* 五線譜の背景 */
+
+.score-scroll {
+
+    overflow-x: auto;
+
+    padding: 25px 18px;
+
+    background-color: #ffffff;
+
+    border-radius: 6px;
+
+}
+
+
+/* =================================
+   ピアノ大譜表
+================================= */
+
+.grand-staff {
+
+    display: grid;
+
+    grid-template-columns: 100px 35px minmax(750px, 1fr);
+
+    align-items: center;
+
+    min-width: 885px;
+
+    height: 245px;
+
+    color: #111111;
+
+}
+
+
+/* 楽器名 */
+
+.instrument-name {
+
+    font-size: 27px;
+
+    color: #111111;
+
+}
+
+
+/* =================================
+   大譜表の括弧
+================================= */
+
+.grand-brace {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    height: 220px;
+
+    color: #111111;
+
+    font-family: "Times New Roman", serif;
+
+    font-size: 220px;
+    line-height: 1;
+
+    transform: scaleX(.65);
+
+}
+
+
+/* =================================
+   五線譜の内容
+================================= */
+
+.score-content {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    height: 220px;
+
+    padding-top: 20px;
+
+}
+
+
+/* =================================
+   BPM表示
+================================= */
+
+.tempo-mark {
+
+    position: absolute;
+
+    top: -5px;
+    left: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    color: #111111;
+
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+
+}
+
+
+/* 四分音符 */
+
+.quarter-note {
+
+    font-size: 27px;
+
+}
+
+
+/* =================================
+   五線譜
+================================= */
+
+.staff {
+
+    position: relative;
+
+    height: 92px;
+
+    cursor: crosshair;
+
+}
+
+
+/* 五線 */
+
+.staff-lines {
+
+    position: absolute;
+
+    top: 10px;
+    left: 0;
+    right: 0;
+
+    height: 72px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+}
+
+
+/* 五線1本 */
+
+.staff-lines i {
+
+    display: block;
+
+    width: 100%;
+    height: 1.5px;
+
+    background-color: #111111;
+
+}
+
+
+/* =================================
+   ト音記号・ヘ音記号
+================================= */
+
+.clef {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 2px;
+
+    color: #111111;
+
+    line-height: 1;
+
+}
+
+
+/* ト音記号 */
+
+.treble-clef {
+
+    top: -12px;
+
+    font-size: 78px;
+
+}
+
+
+/* ヘ音記号 */
+
+.bass-clef {
+
+    top: 0;
+
+    font-size: 67px;
+
+}
+
+
+/* =================================
+   拍子記号
+================================= */
+
+.time-signature {
+
+    position: absolute;
+
+    z-index: 3;
+
+    top: 24px;
+    left: 58px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    height: 40px;
+
+    color: #111111;
+
+    font-family: Georgia, serif;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    line-height: 18px;
+
+}
+
+
+/* =================================
+   小節線
+================================= */
+
+.bar-lines {
+
+    position: absolute;
+
+    z-index: 2;
+
+    top: 10px;
+    bottom: 10px;
+
+    left: 0;
+    right: 0;
+
+    pointer-events: none;
+
+}
+
+
+/* 小節線1本 */
+
+.bar-lines i {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 1.5px;
+
+    background-color: #111111;
+
+}
+
+
+/* =================================
+   音符配置エリア
+================================= */
+
+.placed-notes {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+
+/* 配置した音符 */
+
+.note-symbol {
+
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    color: #111111;
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+}
+
+
+/* =================================
+   音符プレビュー
+================================= */
+
+.note-preview {
+
+    position: absolute;
+
+    z-index: 10;
+
+    transform: translate(-50%, -50%);
+
+    color: #7565e8;
+
+    opacity: 0.55;
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    pointer-events: none;
+
+}
+
+
+/* =================================
+   画面サイズ対応
+================================= */
+
+@media (max-width: 800px) {
+
+    .note-toolbar {
+
+        flex-wrap: wrap;
+
+    }
+
+    .selected-note-info {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    header {
+
+        padding: 0 16px;
+
+    }
+
+    .song-info {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 18px 16px;
+
+    }
+
+    .score-area {
+
+        margin: 20px 12px;
+
+        padding: 14px;
+
+    }
+
+    .note-buttons button {
+
+        width: 45px;
+        height: 45px;
+
+        font-size: 23px;
+
+    }
+
+}
