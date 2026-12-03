@@ -1,166 +1,381 @@
+
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Music Composer - 作曲画面</title>
-    <link rel="stylesheet" href="../css/create.css"><!--cssファイル読み込み-->
+
+    <!-- CSSファイル読み込み -->
+    <link rel="stylesheet" href="../css/create.css">
 </head>
 
 <body>
-    <!--ヘッダー-->
+
+    <!-- =================================
+         ヘッダー
+    ================================== -->
+
     <header>
-        <div class="logo">          <!--画面上部にロゴの表示-->
+        <div class="logo">
             Composition
         </div>
     </header>
-    <!--曲情報-->
+
+
+    <!-- =================================
+         曲情報
+    ================================== -->
+
     <section class="song-info">
-        <h1 id="song-title">        <!--曲名やBPMの表示場所-->
+
+        <!-- 曲名 -->
+        <h1 id="song-title">
             新しい曲
         </h1>
+
+        <!-- BPM・拍子 -->
         <div class="song-settings">
+
             <p id="song-bpm">
                 ♩ = 120
             </p>
+
             <p id="song-time">
                 4/4
             </p>
+
         </div>
+
     </section>
-    <!--作曲画面-->
-    <main class="score-area">     <!--実際に音符を置く-->  
-        <!--音符選択ツールバー -->
-        <div class="note-toolbar">      <!--音符選択-->
+
+
+    <!-- =================================
+         作曲画面
+    ================================== -->
+
+    <main class="score-area">
+
+
+        <!-- =================================
+             音符選択ツールバー
+        ================================== -->
+
+        <div class="note-toolbar">
+
             <h3>音符</h3>
-            <div class="note-buttons">      <!--実行-->
-                <button id="note-1"
-                    onclick="selectNote(1)">    <!--全音符-->
-                    。
+
+            <div class="note-buttons">
+
+                <!-- 全音符 -->
+                <button
+                    type="button"
+                    id="note-1"
+                    onclick="selectNote(1)"
+                    title="全音符">
+
+                    𝅝
                     <span>1</span>
+
                 </button>
-                <button id="note-2"
-                    onclick="selectNote(2)">    <!--二分音符-->
+
+
+                <!-- 2分音符 -->
+                <button
+                    type="button"
+                    id="note-2"
+                    onclick="selectNote(2)"
+                    title="2分音符">
+
                     𝅗𝅥
                     <span>2</span>
+
                 </button>
-                <button id="note-3"
+
+
+                <!-- 4分音符 -->
+                <button
+                    type="button"
+                    id="note-3"
                     class="selected"
-                    onclick="selectNote(3)">    <!--四分音符-->
+                    onclick="selectNote(3)"
+                    title="4分音符">
+
                     ♩
                     <span>3</span>
+
                 </button>
-                <button id="note-4"
-                    onclick="selectNote(4)">    <!--八分音符-->
+
+
+                <!-- 8分音符 -->
+                <button
+                    type="button"
+                    id="note-4"
+                    onclick="selectNote(4)"
+                    title="8分音符">
+
                     ♪
                     <span>4</span>
+
                 </button>
-                <button id="note-5"
-                    onclick="selectNote(5)">    <!--16分音符-->
+
+
+                <!-- 16分音符 -->
+                <button
+                    type="button"
+                    id="note-5"
+                    onclick="selectNote(5)"
+                    title="16分音符">
+
                     ♬
                     <span>5</span>
+
                 </button>
+
             </div>
+
+
             <!-- 現在選択中の音符 -->
-            <div class="selected-note-info">    <!--初期設定の音符セレクト-->
+            <div class="selected-note-info">
+
                 <span id="selected-note">
                     選択中：4分音符（3）
                 </span>
+
             </div>
+
         </div>
-        <!--五線譜全体-->
-        <div class="score-heading"> 
+
+
+        <!-- =================================
+             五線譜エリア
+        ================================== -->
+
+        <div class="score-heading">
             ピアノ
         </div>
-        <div class="score-scroll">      <!--横スクロール対応-->
+
+
+        <!-- 横スクロール対応 -->
+        <div class="score-scroll">
+
+
+            <!-- =================================
+                 ピアノ大譜表
+            ================================== -->
+
             <div class="grand-staff">
+
+
                 <!-- 楽器名 -->
                 <div class="instrument-name">
                     ピアノ
                 </div>
+
+
                 <!-- 大譜表の括弧 -->
                 <div class="grand-brace">
-                    
+
                 </div>
-                <!--五線譜の内容-->
+
+
+                <!-- =================================
+                     五線譜の内容
+                ================================== -->
+
                 <div class="score-content">
+
+
                     <!-- BPM表示 -->
                     <div class="tempo-mark">
+
                         <span class="quarter-note">
                             ♩
                         </span>
+
                         <span id="score-bpm">
                             = 120
                         </span>
+
                     </div>
-                    <!--上段：ト音記号-->
-                    <div class="staff treble-staff"id="treble-staff">
+
+
+                    <!-- =================================
+                         上段：ト音記号
+                    ================================== -->
+
+                    <div
+                        class="staff treble-staff"
+                        id="treble-staff">
+
+
                         <!-- ト音記号 -->
                         <div class="clef treble-clef">
                             𝄞
                         </div>
+
+
                         <!-- 拍子 -->
-                        <div class="time-signature"
+                        <div
+                            class="time-signature"
                             id="treble-time">
-                            <span>4</span>
-                            <span>4</span>
+
+                            <span class="time-numerator">4</span>
+                            <span class="time-denominator">4</span>
+
                         </div>
+
+
                         <!-- 五線 -->
                         <div class="staff-lines">
+
                             <i></i>
                             <i></i>
                             <i></i>
                             <i></i>
                             <i></i>
+
                         </div>
+
+
                         <!-- 小節線 -->
-                        <div class="bar-lines" id="treble-bars">
+                        <div
+                            class="bar-lines"
+                            id="treble-bars">
+
                         </div>
-                        <!-- 休符・音符配置エリア -->
-                        <div class="placed-notes" id="treble-notes">
+
+
+                        <!-- 音符・休符配置エリア -->
+                        <div
+                            class="placed-notes"
+                            id="treble-notes">
+
                         </div>
+
                     </div>
-                    <!--下段：ヘ音記号-->
-                    <div class="staff bass-staff"
+
+
+                    <!-- =================================
+                         下段：ヘ音記号
+                    ================================== -->
+
+                    <div
+                        class="staff bass-staff"
                         id="bass-staff">
+
+
                         <!-- ヘ音記号 -->
                         <div class="clef bass-clef">
                             𝄢
                         </div>
+
+
                         <!-- 拍子 -->
-                        <div class="time-signature"
+                        <div
+                            class="time-signature"
                             id="bass-time">
-                            <span>4</span>
-                            <span>4</span>
+
+                            <span class="time-numerator">4</span>
+                            <span class="time-denominator">4</span>
+
                         </div>
+
+
                         <!-- 五線 -->
                         <div class="staff-lines">
+
                             <i></i>
                             <i></i>
                             <i></i>
                             <i></i>
                             <i></i>
+
                         </div>
+
+
                         <!-- 小節線 -->
-                        <div class="bar-lines" id="bass-bars">
+                        <div
+                            class="bar-lines"
+                            id="bass-bars">
+
                         </div>
-                        <!-- 休符・音符配置エリア -->
-                        <div class="placed-notes" id="bass-notes">
+
+
+                        <!-- 音符・休符配置エリア -->
+                        <div
+                            class="placed-notes"
+                            id="bass-notes">
+
                         </div>
+
                     </div>
+
+
                 </div>
+
             </div>
+
+
+            <!-- =================================
+                 小節増減ボタン
+            ================================== -->
+
+            <div class="measure-controls">
+
+                <!-- 現在の小節数 -->
+                <span id="measure-count">
+                    4小節
+                </span>
+
+
+                <!-- 小節を減らす -->
+                <button
+                    type="button"
+                    class="measure-btn"
+                    onclick="changeMeasure(-1)">
+
+                    －
+
+                </button>
+
+
+                <!-- 小節を増やす -->
+                <button
+                    type="button"
+                    class="measure-btn"
+                    onclick="changeMeasure(1)">
+
+                    ＋
+
+                </button>
+
+            </div>
+
+
         </div>
+
     </main>
 
-<!-- JavaScript -->
-<script src="../js/settings.js"></script>
 
-<script src="../js/notes.js"></script>
+    <!-- =================================
+         JavaScript
+    ================================== -->
 
-<script src="../js/score.js"></script>
+    <!-- 曲の設定 -->
+    <script src="../js/settings.js"></script>
 
-<script src="../js/keyboard.js"></script>
+    <!-- 音符の種類・選択 -->
+    <script src="../js/notes.js"></script>
+
+    <!-- 五線譜・小節管理 -->
+    <script src="../js/score.js"></script>
+
+    <!-- キーボード操作 -->
+    <script src="../js/keyboard.js"></script>
+
 
 </body>
 </html>

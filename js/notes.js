@@ -37,28 +37,27 @@ function selectNote(number) {
     if (!noteTypes[number]) {
         return;
     }
+
     selectedNote = number;
 
     // すべての選択を解除
-    document.querySelectorAll(
-        ".note-buttons button"
-    ).forEach(button => {
+    document.querySelectorAll(".note-buttons button").forEach(button => {
         button.classList.remove("selected");
     });
 
     // 選択したボタンだけ色を変更
-    document.getElementById(
-        "note-" + number
-    ).classList.add("selected");
+    const selectedButton = document.getElementById("note-" + number);
+
+    if (selectedButton) {
+        selectedButton.classList.add("selected");
+    }
 
     // 選択中の音符を表示
     const note = noteTypes[number];
-    document.getElementById(
-        "selected-note"
-    ).textContent =
-        "選択中：" +
-        note.name +
-        "（" +
-        number +
-        "）";
+    const selectedInfo = document.getElementById("selected-note");
+
+    if (selectedInfo) {
+        selectedInfo.textContent =
+            "選択中：" + note.name + "（" + number + "）";
+    }
 }
