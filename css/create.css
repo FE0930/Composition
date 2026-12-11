@@ -154,6 +154,15 @@ header {
     font-size: 14px;
 }
 
+/* 入力状態表示 */
+
+#input-status {
+    width: 100%;
+    color: #b9adff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 /* =================================
    五線譜エリア
 ================================= */
@@ -383,6 +392,17 @@ header {
 }
 
 /* =================================
+   選択中の音符
+================================= */
+
+.note-symbol.selected-note {
+    color: #7565e8;
+    filter: drop-shadow(0 0 3px #8b7cff);
+    outline: 2px solid #8b7cff;
+    border-radius: 5px;
+}
+
+/* =================================
    休符
 ================================= */
 
@@ -394,15 +414,9 @@ header {
     font-family: "Noto Music", "Segoe UI Symbol", serif;
     font-size: 28px;
     line-height: 1;
-    cursor: pointer;
+    pointer-events: none;
     user-select: none;
     transition: color 0.15s, background-color 0.15s;
-}
-
-/* 休符にマウスを乗せたとき */
-
-.rest-symbol:hover {
-    color: #7565e8;
 }
 
 /* =================================
@@ -422,18 +436,47 @@ header {
 }
 
 /* =================================
-   音符プレビュー
+   入力カーソル
+================================= */
+
+.input-cursor {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #2585ff;
+    transform: translateX(-1px);
+    pointer-events: none;
+}
+
+/* カーソル上部の目印 */
+
+.input-cursor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -4px;
+    width: 10px;
+    height: 7px;
+    background-color: #2585ff;
+    border-radius: 2px;
+}
+
+/* =================================
+   入力音符プレビュー
 ================================= */
 
 .note-preview {
     position: absolute;
-    z-index: 10;
+    z-index: 21;
     transform: translate(-50%, -50%);
-    color: #7565e8;
-    opacity: 0.55;
+    color: #1677ff;
+    opacity: 0.8;
     font-size: 28px;
     line-height: 1;
     pointer-events: none;
+    user-select: none;
 }
 
 /* =================================
@@ -491,6 +534,10 @@ header {
         margin-left: 0;
         width: 100%;
     }
+
+    #input-status {
+        width: 100%;
+    }
 }
 
 @media (max-width: 650px) {
@@ -513,13 +560,5 @@ header {
         width: 45px;
         height: 45px;
         font-size: 23px;
-    }
-
-    /* 選択中の音符 */
-    .note-symbol.selected-note {
-        color: #7565e8;
-        filter: drop-shadow(0 0 3px #8b7cff);
-        outline: 2px solid #8b7cff;
-        border-radius: 5px;
     }
 }
